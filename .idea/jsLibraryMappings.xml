@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="JavaScriptLibraryMappings">
+    <excludedPredefinedLibrary name="jb-pro/jb-pro/node_modules" />
+    <excludedPredefinedLibrary name="jb-pro/jb-pro/vue/node_modules" />
+    <excludedPredefinedLibrary name="jb-pro/jb-pro/vue/vue/node_modules" />
+  </component>
+</project>
