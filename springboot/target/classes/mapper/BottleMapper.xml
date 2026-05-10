@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Config 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="com.heima.springboot.mapper.BottleMapper">
+    <!--对新瓶子进行发布-->
+    <insert id="insert" parameterType="com.heima.springboot.entity.Bottle">
+        insert into `bottle` (sid,title,content,tag,location,replies)
+        values (#{sid},#{title},#{content},#{tag},#{location},#{replies})
+    </insert>
+
+    <!--增加一条捞起瓶子的信息-->
+    <insert id="insertbottleList" parameterType="com.heima.springboot.entity.Bottle">
+        insert into `bottlelist` (bid,sid)
+        values (#{bid},#{sid})
+    </insert>
+    <!--修改回复数-->
+    <update id="update" parameterType="com.heima.springboot.entity.ChatRoom">
+        update `bottle`
+        set replies=#{replies}
+        where bid=#{bid} and sid=#{sid}
+    </update>
+
+
+</mapper>

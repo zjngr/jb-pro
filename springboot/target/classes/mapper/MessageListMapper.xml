@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Config 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="com.heima.springboot.mapper.MessageListMapper">
+    <!--添加新的聊天数据-->
+    <insert id="insertMessaqe" parameterType="com.heima.springboot.entity.Messagelist">
+        insert into `messagelist` (idOne,idTwo,text,time,sent,picture)
+        values (#{idOne},#{idTwo},#{text},#{time},#{sent}
+               ,#{picture})
+    </insert>
+
+
+
+
+</mapper>

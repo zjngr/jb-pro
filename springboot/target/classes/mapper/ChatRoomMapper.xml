@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Config 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="com.heima.springboot.mapper.ChatRoomMapper">
+    <!--对用聊天室进行更新-->
+    <update id="updateBytwoId" parameterType="com.heima.springboot.entity.ChatRoom">
+        update `chatroom`
+        set lastMessage=#{param1.lastMessage},
+            pinned1=#{param1.pinned1},pinned2=#{param1.pinned2},notlike1=#{param1.notlike1},notlike2=#{param1.notlike2},lasttime=#{param1.lasttime},isfriend=#{param1.isfriend}
+        where idOne=#{param2} and idTwo=#{param3} or idOne=#{param3} and idTwo=#{param2}
+    </update>
+
+    <!--对聊天室的数据注册-->
+    <insert id="insertChatRoom" parameterType="com.heima.springboot.entity.ChatRoom">
+        insert into `chatroom` (idOne,idTwo,lastMessage,notlike1,notlike2,pinned1,pinned2,lasttime,isfriend)
+        values (#{idOne},#{idTwo},#{lastMessage},#{notlike1},#{notlike2},#{pinned1},#{pinned2}
+               ,#{lasttime},#{isfriend})
+    </insert>
+
+</mapper>

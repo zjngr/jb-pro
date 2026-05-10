@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Config 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="com.heima.springboot.mapper.EventshareMapper">
+    <!--对新比赛进行发布-->
+    <insert id="insertevent" parameterType="com.heima.springboot.entity.Eventshare">
+        insert into `eventshare` (aid,aname,alocation,adatatime,matchurl,matchtype,acontent,image)
+        values (#{aid},#{aname},#{alocation},#{adatatime},#{matchurl},#{matchtype},#{acontent},#{image})
+    </insert>
+
+
+
+
+
+</mapper>

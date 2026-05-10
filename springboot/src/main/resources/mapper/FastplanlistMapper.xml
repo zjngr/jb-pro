@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Config 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="com.heima.springboot.mapper.FastplanlistMapper">
+    <!--对新餐食进行发布-->
+    <insert id="insertfastplan" parameterType="com.heima.springboot.entity.Fastplanlist">
+        insert into `fastplanlist` (sid,wid,did,fastname,calorie,carbohydrate,protein)
+        values (#{sid},#{wid},#{did},#{fastname},#{calorie}
+               ,#{carbohydrate},#{protein})
+    </insert>
+
+
+
+
+</mapper>

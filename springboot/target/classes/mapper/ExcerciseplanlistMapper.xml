@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Config 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="com.heima.springboot.mapper.ExcerciseplanlistMapper">
+    <!--对新训练计划进行发布-->
+    <insert id="insertExcerciseplanlist" parameterType="com.heima.springboot.entity.Excerciseplanlist">
+        insert into `excerciseplanlist` (sid,wid,actionname,actiontimes,freetime,calorie,plantime,video,isok)
+        values (#{sid},#{wid},#{actionname},#{actiontimes},#{freetime},#{calorie},#{plantime},#{video},#{isok})
+    </insert>
+
+    <!--对训练计划的信息进行更新-->
+    <update id="updateExcerciseplanlist" parameterType="com.heima.springboot.entity.Excerciseplanlist">
+        update `excerciseplanlist`
+        set isok=#{isok}
+        where sid=#{sid} and wid=#{wid} and actionname=#{actionname}
+    </update>
+
+
+</mapper>

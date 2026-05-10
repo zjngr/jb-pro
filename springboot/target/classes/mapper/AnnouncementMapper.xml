@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Config 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="com.heima.springboot.mapper.AnnouncementMapper">
+    <!--对新公告进行发布-->
+    <insert id="insert" parameterType="com.heima.springboot.entity.Announcement">
+        insert into `announcement` (title, category, content, contents, tags, isSpecial, images, createTime, pageView)
+        values (#{title}, #{category}, #{content}, #{contents}, #{tags}, #{isSpecial}, #{images}, #{createTime}, #{pageView})
+    </insert>
+
+    <update id="update">
+        update `announcement` set title=#{title}, category=#{category}, content=#{content}, contents=#{contents}, tags=#{tags},
+            isSpecial=#{isSpecial}, images=#{images}, createTime=#{createTime}, pageView=#{pageView}
+        where aid=#{aid}
+    </update>
+
+
+</mapper>

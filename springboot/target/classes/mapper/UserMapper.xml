@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Config 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="com.heima.springboot.mapper.UserMapper">
+    <!--对用户的数据注册-->
+    <insert id="insert" parameterType="com.heima.springboot.entity.User">
+        insert into `user` (phone,password,username,sex,age,avatar,userwork,description,likes,attention,fans,posts,points,role,address,backgroundImage,lastSignInTime,totalSignInTime,online)
+        values (#{phone},#{password},#{username},#{sex},#{age}
+               ,#{avatar},#{userwork},#{description},#{likes},#{attention},#{fans},#{posts},#{points},#{role},#{address},#{backgroundImage},#{lastSignInTime},#{totalSignInTime},#{online})
+    </insert>
+
+    <!--对用户的信息进行更新-->
+    <update id="update" parameterType="com.heima.springboot.entity.User">
+        update `user`
+        set phone=#{phone},password=#{password},username=#{username},
+            sex=#{sex},age=#{age}, avatar=#{avatar},userwork=#{userwork},description=#{description},
+            likes=#{likes},attention=#{attention},fans=#{fans},posts=#{posts},points=#{points},role=#{role},
+            address= #{address},backgroundImage= #{backgroundImage},lastSignInTime= #{lastSignInTime},totalSignInTime= #{totalSignInTime},online=#{online}
+        where id=#{id}
+    </update>
+
+    <!--添加新的关注列表-->
+    <insert id="insertAttention" parameterType="com.heima.springboot.entity.Attentionlist">
+        insert into `attentionlist` (sid,bsid)
+        values (#{sid},#{bsid})
+    </insert>
+
+</mapper>

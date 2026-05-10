@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Config 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="com.heima.springboot.mapper.PostsMapper">
+    <!--对新帖子进行发布-->
+    <insert id="insert" parameterType="com.heima.springboot.entity.Posts">
+        insert into `posts` (sid,time,title,content,contents,images,likes,comments,sportType,sporttime,calorie)
+        values (#{sid},#{time},#{title},#{content},#{contents}
+               ,#{images},#{likes},#{comments},#{sportType},#{sporttime},#{calorie})
+    </insert>
+
+    <!--对帖子的信息进行更新-->
+    <update id="update" parameterType="com.heima.springboot.entity.Posts">
+        update `posts`
+        set sid=#{sid},time=#{time},title=#{title},
+            content=#{content},contents=#{contents}, images=#{images},likes=#{likes},comments=#{comments},
+            sportType=#{sportType},sporttime=#{sporttime},calorie=#{calorie}
+        where pid=#{pid}
+    </update>
+
+    <!--添加点赞列表-->
+    <insert id="insertLikesList" parameterType="com.heima.springboot.entity.Posts">
+        insert into `likeslist` (sid,pid)
+        values (#{sid},#{pid})
+    </insert>
+
+    <!--添加新的评论-->
+    <insert id="insertComment" parameterType="com.heima.springboot.entity.Comment">
+        insert into `comment` (sid,pid,content)
+        values (#{sid},#{pid},#{content})
+    </insert>
+
+
+</mapper>

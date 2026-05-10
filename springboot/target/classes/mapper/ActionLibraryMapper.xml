@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Config 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="com.heima.springboot.mapper.ActionLibraryMapper">
+    <!--对新动作进行发布-->
+    <insert id="insertAction" parameterType="com.heima.springboot.entity.ActionLibrary">
+        insert into `actionlibrary` (name,locationtag,goaltag,tooltag,image,video,description,notice)
+        values (#{name},#{locationtag},#{goaltag},#{tooltag},
+                #{image},#{video},#{description},#{notice})
+    </insert>
+
+
+
+
+</mapper>
